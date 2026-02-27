@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEO × AIO | 地域ビジネスの集客を最大化する統合型ソリューション | H2technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #1A2236;
+  --dark2:   #243047;
+  --mid:     #F0F4F8;
+  --card:    #FFFFFF;
+  --teal:    #00A896;
+  --teal2:   #007F71;
+  --tealBg:  rgba(0,168,150,0.08);
+  --gold:    #C49A2A;
+  --goldL:   #E8B84B;
+  --goldBg:  rgba(196,154,42,0.10);
+  --orange:  #E07B2A;
+  --blue:    #3D8BFF;
+  --white:   #FFFFFF;
+  --gray:    #6B7A8D;
+  --grayL:   #94A3B3;
+  --text:    #1A2236;
+  --textSub: #4A5568;
+  --border:  #E2E8F0;
+  --borderT: rgba(0,168,150,0.2);
+  --shadow:  0 2px 16px rgba(26,34,54,0.08);
+  --shadowHover: 0 8px 32px rgba(26,34,54,0.14);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #F8FAFC;
+  color: var(--text);
+  font-family: 'Noto Sans JP', 'DM Sans', sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITY ─── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+.section { padding: 96px 0; background: #FFFFFF; }
+.section-alt { background: #F4F7FB; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 17px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid var(--borderT);
+  background: var(--tealBg);
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 20px;
+}
+.tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.4; transform:scale(0.6); }
+}
+
+h2.section-title {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.section-sub {
+  font-size: 20px;
+  color: var(--textSub);
+  max-width: 640px;
+  margin-bottom: 56px;
+  line-height: 1.9;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; width: 100%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 0 24px;
+  box-shadow: 0 1px 12px rgba(26,34,54,0.06);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 17px; font-weight: 700;
+  color: var(--dark);
+  letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--teal); }
+.nav-cta {
+  background: var(--teal);
+  color: #FFFFFF;
+  font-size: 17px; font-weight: 700;
+  padding: 10px 24px; border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--teal2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,168,150,0.3); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A2236 0%, #243047 50%, #1E3040 100%);
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(196,154,42,0.15) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 15% 75%, rgba(0,168,150,0.12) 0%, transparent 65%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(196,154,42,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,154,42,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.hero-content { position: relative; z-index: 1; padding: 80px 0; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--goldL);
+}
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--goldL); }
+
+.hero-title {
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+.hero-title .accent { color: var(--goldL); }
+.hero-title .small { font-size: 0.45em; color: rgba(255,255,255,0.6); font-weight: 400; display: block; letter-spacing: -0.01em; margin-bottom: 8px; }
+
+.hero-subtitle {
+  font-size: clamp(18px, 2vw, 22px);
+  color: rgba(255,255,255,0.65);
+  max-width: 560px;
+  margin-bottom: 48px;
+  line-height: 1.9;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--goldL));
+  color: #FFFFFF;
+  font-size: 17px; font-weight: 700;
+  padding: 16px 36px; border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 10px;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(196,154,42,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(196,154,42,0.45); filter: brightness(1.08); }
+.btn-primary svg { width: 18px; height: 18px; }
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.8);
+  font-size: 17px; font-weight: 500;
+  padding: 16px 32px; border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover { border-color: var(--goldL); color: var(--goldL); }
+
+.hero-stats {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.hero-stat { }
+.hero-stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 40px; font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.hero-stat-num span { color: var(--goldL); }
+.hero-stat-label { font-size: 16px; color: rgba(255,255,255,0.5); }
+
+/* ─── PROBLEM ─── */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.problem-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.problem-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: var(--shadowHover); }
+.problem-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--teal);
+}
+.problem-icon { font-size: 28px; margin-bottom: 14px; }
+.problem-text { font-size: 18px; color: var(--textSub); line-height: 1.75; }
+
+.problem-cta {
+  background: linear-gradient(135deg, rgba(0,168,150,0.06), rgba(0,168,150,0.02));
+  border: 1.5px solid var(--teal);
+  border-radius: 12px;
+  padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap;
+}
+.problem-cta-text { font-size: 17px; font-weight: 700; color: var(--teal); }
+.problem-cta-sub { font-size: 17px; color: var(--gray); margin-top: 4px; }
+
+/* ─── WHAT IS MEO ─── */
+.meo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.meo-stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.meo-stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadowHover); }
+.meo-stat-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.meo-stat-card.rank1::after { background: linear-gradient(90deg, var(--teal), var(--teal2)); }
+.meo-stat-card.rank2::after { background: linear-gradient(90deg, var(--gold), var(--goldL)); }
+.meo-stat-card.rank3::after { background: linear-gradient(90deg, var(--orange), #F4A460); }
+
+.meo-rank {
+  font-family: 'Space Mono', monospace;
+  font-size: 17px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.rank1 .meo-rank { color: var(--teal); }
+.rank2 .meo-rank { color: var(--gold); }
+.rank3 .meo-rank { color: var(--orange); }
+
+.meo-ctr {
+  font-family: 'Space Mono', monospace;
+  font-size: 44px; font-weight: 700;
+  color: var(--dark);
+  line-height: 1; margin-bottom: 8px;
+}
+.meo-ctr-label { font-size: 17px; color: var(--gray); margin-bottom: 16px; }
+.meo-place { font-size: 18px; color: var(--textSub); }
+
+.meo-note {
+  background: rgba(0,168,150,0.05);
+  border: 1px solid rgba(0,168,150,0.2);
+  border-radius: 10px;
+  padding: 20px 28px;
+  display: flex; align-items: center; gap: 14px;
+}
+.meo-note-icon { font-size: 22px; }
+.meo-note-text { font-size: 18px; color: var(--teal2); font-weight: 500; }
+
+/* ─── SHIFT (Timeline) ─── */
+.shift-grid {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.shift-col {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow);
+}
+.shift-col.left { border-right: none; border-radius: 12px 0 0 12px; }
+.shift-col.right { border-left: none; border-radius: 0 12px 12px 0; border-color: var(--teal); border-left: 2px solid var(--teal); }
+.shift-center {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, transparent, rgba(0,168,150,0.04), transparent);
+  position: relative;
+}
+.shift-arrow {
+  font-size: 28px;
+  color: var(--teal);
+  animation: arrowBounce 1.8s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  0%,100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.shift-arrow-label { font-size: 16px; color: var(--gray); writing-mode: vertical-lr; letter-spacing: 0.1em; }
+
+.shift-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+.shift-col.left .shift-title { color: var(--gray); }
+.shift-col.right .shift-title { color: var(--teal); }
+
+.shift-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px; color: var(--textSub);
+}
+.shift-item:last-child { border-bottom: none; }
+.shift-item .step {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; flex-shrink: 0;
+  font-family: 'Space Mono', monospace;
+}
+.shift-col.left .step { background: rgba(107,122,141,0.12); color: var(--gray); }
+.shift-col.right .step { background: rgba(0,168,150,0.12); color: var(--teal); }
+
+.shift-badges {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+}
+.shift-badge {
+  background: var(--tealBg);
+  border: 1px solid rgba(0,168,150,0.25);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 17px; color: var(--teal2); font-weight: 700;
+}
+
+/* ─── WHY AIO ─── */
+.aio-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.aio-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  box-shadow: var(--shadow);
+}
+.aio-card:hover { transform: translateY(-6px); box-shadow: var(--shadowHover); border-color: rgba(0,168,150,0.3); }
+.aio-card-header {
+  padding: 20px 24px 16px;
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(0,168,150,0.04), transparent);
+}
+.aio-card-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 32px; font-weight: 700;
+  color: var(--teal); opacity: 0.25;
+  line-height: 1;
+}
+.aio-card-title { font-size: 16px; font-weight: 700; color: var(--teal); }
+.aio-card-body { padding: 20px 24px 28px; font-size: 18px; color: var(--textSub); line-height: 1.9; }
+.aio-note {
+  margin-top: 32px;
+  border: 1px solid rgba(0,168,150,0.2);
+  border-radius: 10px;
+  padding: 18px 24px;
+  font-size: 17px; color: var(--teal2);
+  background: rgba(0,168,150,0.04);
+  border-left: 3px solid var(--teal);
+}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.compare-table th {
+  padding: 18px 24px;
+  font-size: 17px; font-weight: 700; text-align: center;
+}
+.compare-table th:first-child { text-align: left; background: #F4F7FB; color: var(--dark); }
+.compare-table th.meo-col { background: #F4F7FB; color: var(--gray); }
+.compare-table th.aio-col { background: rgba(0,168,150,0.08); color: var(--teal2); }
+.compare-table td {
+  padding: 16px 24px;
+  font-size: 16px;
+  border-top: 1px solid var(--border);
+}
+.compare-table td:first-child { color: var(--textSub); font-weight: 500; background: #FAFBFC; }
+.compare-table td:nth-child(2) { text-align: center; background: #FFFFFF; color: var(--gray); }
+.compare-table td:nth-child(3) { text-align: center; background: rgba(0,168,150,0.04); color: var(--teal2); font-weight: 500; }
+.compare-note { margin-top: 20px; font-size: 17px; color: var(--gray); padding-left: 16px; border-left: 2px solid var(--teal); }
+
+/* ─── GBP EVAL ─── */
+.gbp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.gbp-pillar {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.gbp-pillar-header {
+  padding: 20px 22px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.gbp-pillar-title { font-size: 20px; font-weight: 900; }
+.gbp-pillar-badge {
+  font-size: 16px; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px;
+}
+.gbp-pillar.kyori .gbp-pillar-header { background: #F4F7FB; }
+.gbp-pillar.kyori .gbp-pillar-title { color: var(--gray); }
+.gbp-pillar.kyori .gbp-pillar-badge { background: rgba(107,122,141,0.12); color: var(--gray); }
+.gbp-pillar.kanren .gbp-pillar-header { background: rgba(196,154,42,0.06); }
+.gbp-pillar.kanren .gbp-pillar-title { color: var(--gold); }
+.gbp-pillar.kanren .gbp-pillar-badge { background: rgba(196,154,42,0.15); color: var(--gold); }
+.gbp-pillar.chimeido .gbp-pillar-header { background: rgba(0,168,150,0.06); }
+.gbp-pillar.chimeido .gbp-pillar-title { color: var(--teal); }
+.gbp-pillar.chimeido .gbp-pillar-badge { background: rgba(0,168,150,0.12); color: var(--teal2); }
+
+.gbp-pillar-items { padding: 4px 22px 22px; }
+.gbp-item {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 17px; color: var(--textSub);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.gbp-item:last-child { border-bottom: none; }
+.gbp-item::before { content: '▸'; font-size: 16px; color: var(--teal); margin-top: 3px; flex-shrink: 0; }
+.gbp-pillar.kyori .gbp-item::before { color: var(--grayL); }
+.gbp-pillar.kanren .gbp-item::before { color: var(--gold); }
+
+/* ─── AIO CHECK ─── */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.check-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex; gap: 16px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.check-card:hover { transform: translateY(-3px); border-color: rgba(0,168,150,0.3); box-shadow: var(--shadowHover); }
+.check-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,168,150,0.10);
+  border: 1.5px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; font-weight: 700; color: var(--teal);
+  flex-shrink: 0;
+}
+.check-content {}
+.check-title { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.check-body { font-size: 18px; color: var(--gray); line-height: 1.85; }
+.check-cta {
+  margin-top: 32px;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: var(--white);
+  border-radius: 10px;
+  padding: 20px 32px;
+  text-align: center;
+  font-size: 17px; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0,168,150,0.25);
+}
+
+/* ─── SERVICES vs ─── */
+.versus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.versus-col {
+  padding: 40px 36px;
+}
+.versus-col.normal { background: #F4F7FB; }
+.versus-col.ours { background: linear-gradient(135deg, rgba(0,168,150,0.05), rgba(0,168,150,0.02)); border-left: 1px solid var(--border); }
+.versus-col-title {
+  font-size: 17px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  display: inline-block;
+}
+.versus-col.normal .versus-col-title { background: rgba(107,122,141,0.12); color: var(--gray); }
+.versus-col.ours .versus-col-title { background: rgba(0,168,150,0.12); color: var(--teal2); }
+.versus-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 16px; font-size: 16px; line-height: 1.85;
+}
+.versus-item .icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.versus-item.bad .text { color: var(--gray); }
+.versus-item.good .text { color: var(--textSub); }
+.versus-badge {
+  margin-top: 32px;
+  background: linear-gradient(135deg, var(--gold), var(--goldL));
+  color: var(--white);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px; font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(196,154,42,0.3);
+}
+
+/* ─── SERVICE ITEMS ─── */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 20px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.service-card:hover { transform: translateY(-4px); border-color: rgba(0,168,150,0.3); box-shadow: var(--shadowHover); }
+.service-icon { font-size: 28px; margin-bottom: 12px; }
+.service-title { font-size: 17px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+.service-body { font-size: 18px; color: var(--gray); line-height: 1.85; }
+
+/* ─── AIO STEPS ─── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.step-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.step-header {
+  padding: 22px 24px 18px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.step-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 52px; font-weight: 700;
+  line-height: 1;
+  opacity: 0.08;
+  position: absolute; right: 20px; top: 14px;
+}
+.step-card:nth-child(1) .step-num { color: var(--teal); }
+.step-card:nth-child(2) .step-num { color: var(--gold); }
+.step-card:nth-child(3) .step-num { color: var(--blue); }
+.step-card:nth-child(1) .step-title { color: var(--teal); }
+.step-card:nth-child(2) .step-title { color: var(--gold); }
+.step-card:nth-child(3) .step-title { color: var(--blue); }
+.step-title { font-size: 18px; font-weight: 700; position: relative; z-index: 1; margin-bottom: 4px; }
+.step-body { padding: 0 24px 24px; }
+.step-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 17px; color: var(--textSub);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.step-item:last-child { border-bottom: none; }
+
+/* ─── MAPPY TOOL ─── */
+.mappy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.mappy-feature {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex; gap: 20px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.mappy-feature:hover { transform: translateY(-4px); border-color: rgba(0,168,150,0.3); box-shadow: var(--shadowHover); }
+.mappy-icon-wrap {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.mappy-feature:nth-child(1) .mappy-icon-wrap { background: rgba(0,168,150,0.10); }
+.mappy-feature:nth-child(2) .mappy-icon-wrap { background: rgba(196,154,42,0.10); }
+.mappy-feature:nth-child(3) .mappy-icon-wrap { background: rgba(16,185,129,0.10); }
+.mappy-feature:nth-child(4) .mappy-icon-wrap { background: rgba(61,139,255,0.10); }
+.mappy-f-title { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.mappy-f-body { font-size: 17px; color: var(--gray); line-height: 1.85; }
+.mappy-note { margin-top: 28px; font-size: 17px; color: var(--textSub); padding-left: 14px; border-left: 2px solid var(--teal); }
+
+/* ─── PLANS ─── */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.plan-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.plan-card:hover { transform: translateY(-6px); box-shadow: var(--shadowHover); }
+.plan-card.featured {
+  border: 2px solid var(--teal);
+  position: relative;
+  box-shadow: 0 4px 24px rgba(0,168,150,0.15);
+}
+.plan-badge {
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gold), var(--goldL));
+  color: var(--white);
+  font-size: 17px; font-weight: 700;
+  padding: 5px 16px; border-radius: 0 0 8px 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(196,154,42,0.3);
+}
+.plan-header { padding: 32px 28px 20px; }
+.plan-name { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+.plan-price {
+  display: flex; align-items: baseline; gap: 4px;
+  margin: 16px 0 6px;
+}
+.plan-price-sym { font-size: 22px; font-weight: 700; color: var(--dark); }
+.plan-price-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 38px; font-weight: 700; color: var(--dark);
+  line-height: 1;
+}
+.plan-price-unit { font-size: 16px; color: var(--gray); }
+.plan-period { font-size: 17px; color: var(--gray); }
+.plan-divider { height: 1px; background: var(--border); margin: 0 28px; }
+.plan-features { padding: 20px 28px 28px; }
+.plan-feature {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+  font-size: 17px; color: var(--textSub);
+  border-bottom: 1px solid var(--border);
+}
+.plan-feature:last-child { border-bottom: none; }
+.plan-check { flex-shrink: 0; color: var(--teal); font-size: 18px; margin-top: 1px; }
+
+/* ─── SCHEDULE ─── */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+.schedule-grid::before {
+  content: '';
+  position: absolute;
+  top: 68px; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--border), var(--teal), var(--gold), var(--border));
+  z-index: 0;
+}
+.schedule-phase {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 12px;
+}
+.phase-label {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 17px; color: var(--gray);
+  margin-bottom: 20px;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+.phase-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.phase-circle::before {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 1px solid;
+  opacity: 0.25;
+}
+.schedule-phase:nth-child(1) .phase-circle { background: #F4F7FB; color: var(--gray); }
+.schedule-phase:nth-child(1) .phase-circle::before { border-color: var(--gray); }
+.schedule-phase:nth-child(2) .phase-circle { background: rgba(0,168,150,0.10); color: var(--teal); }
+.schedule-phase:nth-child(2) .phase-circle::before { border-color: var(--teal); }
+.schedule-phase:nth-child(3) .phase-circle { background: rgba(196,154,42,0.10); color: var(--gold); }
+.schedule-phase:nth-child(3) .phase-circle::before { border-color: var(--gold); }
+.schedule-phase:nth-child(4) .phase-circle { background: rgba(61,139,255,0.10); color: var(--blue); }
+.schedule-phase:nth-child(4) .phase-circle::before { border-color: var(--blue); }
+
+.phase-content {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+  width: 100%;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+.phase-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.schedule-phase:nth-child(1) .phase-title { color: var(--gray); }
+.schedule-phase:nth-child(2) .phase-title { color: var(--teal); }
+.schedule-phase:nth-child(3) .phase-title { color: var(--gold); }
+.schedule-phase:nth-child(4) .phase-title { color: var(--blue); }
+.phase-item { font-size: 18px; color: var(--gray); padding: 4px 0; display: flex; gap: 6px; }
+.phase-item::before { content: '▸'; color: var(--teal); flex-shrink: 0; }
+
+.schedule-note {
+  margin-top: 40px;
+  background: rgba(0,168,150,0.04);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 24px;
+  font-size: 16px; color: var(--textSub);
+  border: 1px solid rgba(0,168,150,0.15);
+}
+
+/* ─── FINAL CTA ─── */
+#cta {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A2236 0%, #243047 60%, #1E3040 100%);
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(196,154,42,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 15% 80%, rgba(0,168,150,0.10) 0%, transparent 65%);
+}
+.cta-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(196,154,42,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196,154,42,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.cta-content { text-align: center; position: relative; z-index: 1; }
+.cta-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+.cta-sub { font-size: 18px; color: rgba(255,255,255,0.6); margin-bottom: 48px; }
+.cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 16px; color: var(--gray);
+  position: relative; z-index: 1;
+  background: var(--white);
+}
+
+/* ─── INBOUND SECTION ─── */
+.ib-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.ib-kpi-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+.ib-kpi-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, var(--teal), var(--teal2));
+}
+.ib-kpi-card.gold-card::before { background: linear-gradient(90deg, var(--gold), var(--goldL)); }
+.ib-kpi-card:hover { transform: translateY(-5px); box-shadow: var(--shadowHover); }
+.ib-kpi-num {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 700; line-height: 1;
+  margin-bottom: 10px;
+}
+.ib-kpi-num.teal { color: var(--teal2); }
+.ib-kpi-num.gold { color: var(--gold); }
+.ib-kpi-unit { font-size: 0.45em; }
+.ib-kpi-label { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.ib-kpi-sub { font-size: 17px; color: var(--gray); margin-bottom: 10px; }
+.ib-kpi-src { font-size: 16px; color: var(--grayL); border-top:1px solid var(--border); padding-top: 8px; }
+
+.ib-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 0;
+}
+.ib-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ib-block-title {
+  font-size: 17px; font-weight: 700; color: var(--dark);
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #F4F7FB, #EEF3F9);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.ib-block-src {
+  font-size: 16px; font-weight: 400; color: var(--grayL);
+  margin-left: auto; background: rgba(107,122,141,0.08);
+  padding: 2px 8px; border-radius: 4px;
+}
+
+/* --- Country Ranking --- */
+.ib-rank-list { padding: 8px 0; }
+.ib-rank-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.ib-rank-item:last-child { border-bottom: none; }
+.ib-rank-item:hover { background: rgba(0,168,150,0.03); }
+.ib-rank-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; font-weight: 700;
+  padding: 3px 7px; border-radius: 6px;
+  flex-shrink: 0; min-width: 34px; text-align: center;
+}
+.rank1 { background: #FFD700; color: #7A5900; }
+.rank2 { background: #C0C0C0; color: #3A3A3A; }
+.rank3 { background: #CD7F32; color: #fff; }
+.rank4,.rank5,.rank6 { background: var(--bgAlt); color: var(--gray); }
+.rank6 { background: rgba(232,184,75,0.15); color: var(--gold); }
+.ib-rank-flag { font-size: 18px; flex-shrink: 0; }
+.ib-rank-country { font-size: 17px; font-weight: 600; color: var(--dark); min-width: 64px; }
+.ib-rank-bar-wrap { flex: 1; height: 6px; background: var(--bgAlt); border-radius: 3px; overflow: hidden; }
+.ib-rank-bar { height: 100%; border-radius: 3px; width: 0%; transition: width 1.4s ease 0.3s; }
+.ib-rank-item.visible .ib-rank-bar,
+.ib-rank-list.active .ib-rank-bar { width: var(--target-width, 100%); }
+.ib-rank-num { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--teal2); min-width: 60px; text-align: right; }
+
+/* --- Spend bars --- */
+.ib-spend-list { padding: 8px 0; }
+.ib-spend-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.ib-spend-item:last-child { border-bottom: none; }
+.ib-spend-item:hover { background: rgba(0,168,150,0.03); }
+.ib-spend-flag { font-size: 18px; flex-shrink: 0; }
+.ib-spend-info { flex: 1; min-width: 0; }
+.ib-spend-name { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.ib-spend-bar-wrap { height: 5px; background: var(--bgAlt); border-radius: 3px; overflow: hidden; }
+.ib-spend-bar { height: 100%; border-radius: 3px; width: 0%; background: var(--teal); transition: width 1.4s ease 0.3s; }
+.ib-spend-val { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--gold); min-width: 72px; text-align: right; }
+.ib-spend-note { font-size: 17px; color: var(--gray); padding: 12px 20px; line-height: 1.85; border-top: 1px solid var(--border); background: var(--bgAlt); }
+
+/* --- Forecast --- */
+.ib-forecast {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ib-forecast-title {
+  font-size: 16px; font-weight: 700; color: var(--dark);
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #F4F7FB, #EEF3F9);
+  border-bottom: 1px solid var(--border);
+}
+.ib-forecast-grid {
+  display: flex; align-items: center; gap: 0;
+  padding: 28px 24px;
+  gap: 12px;
+}
+.ib-forecast-item {
+  flex: 1; text-align: center;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: var(--bgAlt);
+  border: 1px solid var(--border);
+}
+.ib-forecast-item.ib-forecast-highlight {
+  background: linear-gradient(135deg, #1A2236, #243047);
+  border-color: transparent;
+}
+.ib-forecast-year { font-size: 17px; font-weight: 700; color: var(--gray); letter-spacing: 0.08em; margin-bottom: 8px; }
+.ib-forecast-highlight .ib-forecast-year { color: rgba(255,255,255,0.5); }
+.ib-forecast-val { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.ib-forecast-val.teal { color: var(--teal2); }
+.ib-forecast-val.gold { color: var(--gold); }
+.ib-forecast-sub { font-family: 'Meiryo', sans-serif; font-size: 16px; font-weight: 400; }
+.ib-forecast-arrow { font-size: 24px; color: var(--grayL); flex-shrink: 0; }
+
+/* --- MEO Reasons --- */
+.ib-meo-box {
+  background: linear-gradient(135deg, #F8FAFC, #EEF3F9);
+  border: 1.5px solid rgba(0,168,150,0.2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.ib-meo-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, #1A2236, #243047);
+  border-bottom: none;
+}
+.ib-meo-icon { font-size: 28px; }
+.ib-meo-headline {
+  font-size: 18px; font-weight: 800; color: #fff;
+  letter-spacing: 0.02em;
+}
+.ib-meo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin: 0;
+}
+.ib-meo-reason {
+  background: var(--white);
+  padding: 24px 28px;
+  position: relative;
+  transition: background 0.2s;
+}
+.ib-meo-reason:hover { background: rgba(0,168,150,0.03); }
+.ib-meo-reason-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 32px; font-weight: 700;
+  color: rgba(0,168,150,0.12);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.ib-meo-reason-title {
+  font-size: 16px; font-weight: 700; color: var(--dark);
+  line-height: 1.5; margin-bottom: 10px;
+}
+.ib-meo-reason-body {
+  font-size: 17px; color: var(--textSub);
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+.ib-meo-reason-body strong { color: var(--teal2); }
+.ib-meo-reason-src {
+  font-size: 16px; color: var(--grayL);
+  background: rgba(107,122,141,0.07);
+  padding: 3px 8px; border-radius: 4px;
+  display: inline-block;
+}
+.ib-meo-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, #F0FAF8, #E8F8F5);
+  border-top: 1px solid rgba(0,168,150,0.15);
+  flex-wrap: wrap;
+}
+.ib-meo-cta-text {
+  font-size: 17px; font-weight: 700; color: var(--dark);
+}
+
+/* ─── AI DATA STATS ─── */
+.data-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+.data-hero-card {
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.data-hero-card:hover { transform: translateY(-6px); box-shadow: var(--shadowHover); }
+.data-hero-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+  pointer-events: none;
+}
+.data-hero-card.gold {
+  background: linear-gradient(135deg, #FDF6E3, #FEF0C7);
+  border: 1.5px solid rgba(196,154,42,0.3);
+}
+.data-hero-card.teal {
+  background: linear-gradient(135deg, #E8F8F6, #D0F0EC);
+  border: 1.5px solid rgba(0,168,150,0.25);
+}
+.data-hero-card.blue {
+  background: linear-gradient(135deg, #EBF3FF, #DBEAFE);
+  border: 1.5px solid rgba(61,139,255,0.2);
+}
+.data-hero-num {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(52px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+.data-hero-card.gold .data-hero-num { color: var(--gold); }
+.data-hero-card.teal .data-hero-num { color: var(--teal2); }
+.data-hero-card.blue .data-hero-num { color: var(--blue); }
+.data-unit { font-size: 0.5em; }
+.data-hero-label {
+  font-size: 16px; font-weight: 700;
+  color: var(--dark);
+  line-height: 1.5;
+  margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.data-hero-sub {
+  font-size: 17px; color: var(--gray);
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+.data-hero-src {
+  font-size: 16px; color: var(--grayL);
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 8px; margin-top: 12px;
+}
+
+.data-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.data-section-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.data-block-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--dark);
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #F4F7FB, #EEF3F9);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: 0.02em;
+}
+.data-block-icon { font-size: 18px; }
+.data-rows { padding: 8px 0; }
+.data-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.data-row:last-child { border-bottom: none; }
+.data-row:hover { background: rgba(0,168,150,0.03); }
+.data-row-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 28px; font-weight: 700;
+  line-height: 1; flex-shrink: 0;
+  min-width: 80px; text-align: right;
+}
+.data-row-num span { font-size: 16px; }
+.data-row-num.gold { color: var(--gold); }
+.data-row-num.teal { color: var(--teal2); }
+.data-row-text {
+  font-size: 17px; color: var(--textSub);
+  line-height: 1.85;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.data-row-text strong { color: var(--dark); font-weight: 700; }
+.data-row-src {
+  font-size: 16px; color: var(--grayL);
+  padding: 2px 8px;
+  background: rgba(107,122,141,0.07);
+  border-radius: 4px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.data-insight {
+  background: linear-gradient(135deg, #1A2236, #243047);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: flex; gap: 24px; align-items: flex-start;
+  box-shadow: 0 4px 24px rgba(26,34,54,0.15);
+}
+.data-insight-icon { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
+.data-insight-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--goldL);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+.data-insight-body {
+  font-size: 16px; color: rgba(255,255,255,0.75);
+  line-height: 1.85;
+}
+.data-insight-body strong { color: var(--goldL); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .meo-stats { grid-template-columns: 1fr; }
+  .aio-why-grid { grid-template-columns: 1fr; }
+  .gbp-grid { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: 1fr; }
+  .mappy-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .data-hero-grid { grid-template-columns: 1fr; }
+  .data-cards-grid { grid-template-columns: 1fr; }
+  .data-row-num { min-width: 64px; font-size: 22px; }
+  .data-insight { flex-direction: column; gap: 12px; padding: 24px; }
+  .ib-kpi-row { grid-template-columns: 1fr; }
+  .ib-two-col { grid-template-columns: 1fr; }
+  .ib-meo-grid { grid-template-columns: 1fr; }
+  .ib-forecast-grid { flex-direction: column; }
+  .ib-forecast-arrow { transform: rotate(90deg); }
+  .ib-meo-cta { flex-direction: column; text-align: center; }
+  .schedule-grid { grid-template-columns: 1fr; gap: 20px; }
+  .schedule-grid::before { display: none; }
+  .versus-grid { grid-template-columns: 1fr; }
+  .versus-col.right { border-left: none; border-top: 1px solid var(--border); }
+  .shift-grid { grid-template-columns: 1fr; }
+  .shift-center { flex-direction: row; padding: 12px 0; }
+  .hero-stats { gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- スクロール進行バー -->
+<div id="scroll-progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">H2<span>technology</span></div>
+    <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="nav-cta">無料相談はこちら →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.7;"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-eyebrow-line"></div>
+        Google MAP 対策 × AI最適化
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        <span class="accent">MEO</span> × <span class="accent">AIO</span>
+        <span class="small">地域ビジネスの集客を、最大化する。</span>
+      </h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        検索順位対策からAI最適化まで。<br>
+        Googleマップで選ばれ、AIに推薦される店舗へ。<br>
+        H2technologyの統合型ソリューションです。
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          無料相談を予約する
+        </a>
+        <a href="#problem" class="btn-secondary">詳しく見る</a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-num">35<span>〜</span>40<span>%</span></div>
+          <div class="hero-stat-label">MEO1位のクリック率</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">90<span>%</span></div>
+          <div class="hero-stat-label">作業工数削減実績</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>3</span>ヶ月</div>
+          <div class="hero-stat-label">基盤構築期間</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" onclick="document.getElementById('problem').scrollIntoView({behavior:'smooth'})">
+    <span class="scroll-hint-text">Scroll</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">Problem</div>
+    <h2 class="section-title reveal">こんなお悩みはありませんか？</h2>
+    <p class="section-sub reveal">多くの地域ビジネスが直面している、集客の構造的な課題です。</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">📣</div>
+        <div class="problem-text">チラシ・DMなどの集客効果が落ちてきたが、代わりが見つからない</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">🌐</div>
+        <div class="problem-text">ホームページからの問い合わせが来ない</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">📉</div>
+        <div class="problem-text">広告媒体以外に頼れる集客がなく、売上の増加が見込めない</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">📱</div>
+        <div class="problem-text">SNSに費用をかけているが、効果がいまいちわからない</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">💰</div>
+        <div class="problem-text">効果を体感する前に、コストをかけるのは不安</div>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">🤖</div>
+        <div class="problem-text">AIで検索するユーザーに自社が紹介されているかわからない</div>
+      </div>
+    </div>
+    <div class="problem-cta reveal">
+      <div>
+        <div class="problem-cta-text">これらのお悩み、当社の MEO × AIO サービスで解決できます！</div>
+        <div class="problem-cta-sub">Googleマップ対策 × AI最適化の統合アプローチで集客を根本から改善します</div>
+      </div>
+      <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="btn-primary" style="white-space:nowrap;">無料相談する →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS MEO -->
+<section id="meo" class="section">
+  <div class="container">
+    <div class="tag reveal">MEO とは？</div>
+    <h2 class="section-title reveal">Googleマップで<br>上位表示させる対策</h2>
+    <p class="section-sub reveal">Map Engine Optimization（マップ検索エンジン最適化）。<br>店舗ビジネスの成果に「最もコミットする」マーケティング手法です。</p>
+    <div class="meo-stats">
+      <div class="meo-stat-card rank1 reveal reveal-delay-1">
+        <div class="meo-rank">1位</div>
+        <div class="meo-ctr">35〜40%</div>
+        <div class="meo-ctr-label">クリック率</div>
+        <div class="meo-place">ローカルパック上位表示</div>
+      </div>
+      <div class="meo-stat-card rank2 reveal reveal-delay-2">
+        <div class="meo-rank">2位</div>
+        <div class="meo-ctr">20〜25%</div>
+        <div class="meo-ctr-label">クリック率</div>
+        <div class="meo-place">地域顧客の獲得</div>
+      </div>
+      <div class="meo-stat-card rank3 reveal reveal-delay-3">
+        <div class="meo-rank">3位</div>
+        <div class="meo-ctr">10〜15%</div>
+        <div class="meo-ctr-label">クリック率</div>
+        <div class="meo-place">観光客・地元顧客への直接アプローチ</div>
+      </div>
+    </div>
+    <div class="meo-note reveal">
+      <div class="meo-note-icon">💡</div>
+      <div class="meo-note-text">通常検索1位のクリック率は8〜19%。MEO上位化の方が圧倒的に有利で、費用対効果が高い集客手法です。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHIFT: 時代の変化 -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">時代の変化</div>
+    <h2 class="section-title reveal">「調べる」から「AIに聞く」へ</h2>
+    <p class="section-sub reveal">検索行動が大きく変化しています。過去の直線的なカスタマージャーニーは崩れ、AIが店舗を直接推薦する時代が到来しました。</p>
+    <div class="shift-grid reveal">
+      <div class="shift-col left">
+        <div class="shift-title">📋 過去の動き</div>
+        <div class="shift-item"><span class="step">1</span>認知</div>
+        <div class="shift-item"><span class="step">2</span>興味・関心</div>
+        <div class="shift-item"><span class="step">3</span>比較・検討</div>
+        <div class="shift-item"><span class="step">4</span>来店・購入</div>
+        <p style="margin-top:16px;font-size: 16px;color:var(--gray);">直線的な行動フロー</p>
+      </div>
+      <div class="shift-center">
+        <div class="shift-arrow">→</div>
+      </div>
+      <div class="shift-col right">
+        <div class="shift-title">🚀 現在の動き</div>
+        <div class="shift-item"><span class="step">▸</span>認知〜比較が流動化。Google検索・マップ・SNS・AIが複雑に絡み合い、行動が非線形に変化</div>
+        <div class="shift-badges">
+          <span class="shift-badge">Googleスマホシェア 78.8%</span>
+          <span class="shift-badge">70代スマホ使用率 9割超</span>
+          <span class="shift-badge">AIで店を探すユーザーが急増</span>
+        </div>
+        <div style="margin-top:20px;background:rgba(196,154,42,0.08);border:1px solid rgba(196,154,42,0.3);border-radius:8px;padding:14px 18px;font-size: 17px;color:var(--gold);font-weight:700;">
+          ▶ AIに聞く時代の到来
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI DATA STATS -->
+<section id="ai-data" class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">調査データで見る実態</div>
+    <h2 class="section-title reveal">「AIに聞いて決める」<br>消費者はどのくらいいるのか？</h2>
+    <p class="section-sub reveal">国内外の信頼性の高い調査から、AIが購買・意思決定に与える影響のリアルな数字をまとめました。</p>
+
+    <!-- BIG 3 NUMBERS -->
+    <div class="data-hero-grid reveal">
+      <div class="data-hero-card gold">
+        <div class="data-hero-num">61<span class="data-unit">%</span></div>
+        <div class="data-hero-label">生成AIを購買に活用した経験あり</div>
+        <div class="data-hero-src">出典: Capital One Shopping（2025）</div>
+      </div>
+      <div class="data-hero-card teal">
+        <div class="data-hero-num">31<span class="data-unit">%</span></div>
+        <div class="data-hero-label">店・商品の検索にAIを好むと回答</div>
+        <div class="data-hero-sub">（従来の検索エンジン派は21%）</div>
+        <div class="data-hero-src">出典: adMarketplace（2025年7月・1,018人調査）</div>
+      </div>
+      <div class="data-hero-card blue">
+        <div class="data-hero-num">30.3<span class="data-unit">%</span></div>
+        <div class="data-hero-label">日本国内の生成AI利用経験率</div>
+        <div class="data-hero-sub">（2023年3月は3.4%→2年で約9倍）</div>
+        <div class="data-hero-src">出典: 日本リサーチセンター NRC調査（2025年6月）</div>
+      </div>
+    </div>
+
+    <!-- DATA CARDS GRID -->
+    <div class="data-cards-grid">
+
+      <!-- GLOBAL -->
+      <div class="data-section-block reveal reveal-delay-1">
+        <div class="data-block-title">
+          <span class="data-block-icon">🌏</span> グローバルデータ
+        </div>
+        <div class="data-rows">
+          <div class="data-row">
+            <div class="data-row-num gold">77<span>%</span></div>
+            <div class="data-row-text">
+              <strong>AIを使う消費者の77%が「意思決定が速くなった」と回答</strong>
+              <span class="data-row-src">Capital One Shopping（2025）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num teal">52<span>%</span></div>
+            <div class="data-row-text">
+              <strong>2025年中に生成AIでショッピングをする予定の消費者</strong>
+              <span class="data-row-src">Adobe 5,000人調査（2025）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num gold">56<span>%</span></div>
+            <div class="data-row-text">
+              <strong>AIチャットボットで価格比較・お得情報を探す予定の米国消費者</strong>
+              <span class="data-row-src">Deloitte調査（Digiday 2025年11月報告）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num teal">44<span>%</span></div>
+            <div class="data-row-text">
+              <strong>「AIに代わりに店・商品を探してもらってよい」と答えた米国消費者</strong><br>
+              <small style="color:var(--gray);">18〜34歳では59%に上昇</small>
+              <span class="data-row-src">Worldpay 8,000人調査（2025年8〜9月）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num gold">4,700<span style="font-size: 16px;">%↑</span></div>
+            <div class="data-row-text">
+              <strong>小売サイトへのAIチャット経由トラフィックの前年比増加率（2025年7月時点）</strong>
+              <span class="data-row-src">Adobe（1兆件超のサイト訪問データ分析・2025）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JAPAN -->
+      <div class="data-section-block reveal reveal-delay-2">
+        <div class="data-block-title">
+          <span class="data-block-icon">🇯🇵</span> 日本のデータ
+        </div>
+        <div class="data-rows">
+          <div class="data-row">
+            <div class="data-row-num teal">30.3<span>%</span></div>
+            <div class="data-row-text">
+              <strong>生成AIの利用経験率（2025年6月）</strong><br>
+              <small style="color:var(--gray);">2024年6月は15.6%→1年でほぼ2倍</small>
+              <span class="data-row-src">日本リサーチセンター（NRC）デイリートラッキング調査（2025年6月）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num gold">55.5<span>%</span></div>
+            <div class="data-row-text">
+              <strong>生成AI利用者の用途1位「情報収集・調べもの・検索要約」</strong>
+              <span class="data-row-src">日本リサーチセンター（NRC）調査（2025年6月）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num teal">42.7<span>%</span></div>
+            <div class="data-row-text">
+              <strong>「ECサイト・予約サービスでAIに任せてよい範囲がある」と回答した消費者</strong>
+              <span class="data-row-src">MMD研究所 AIサービス利用実態調査（2025年11月・1,000人）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num gold">20.8<span>%</span></div>
+            <div class="data-row-text">
+              <strong>男性20代のChatGPT利用経験率（認知率40.2%のうち約半数が実際に利用）</strong>
+              <span class="data-row-src">日本リサーチセンター（NRC）調査（2025年6月）</span>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-row-num teal">41.2<span>%</span></div>
+            <div class="data-row-text">
+              <strong>言語系生成AIを導入済み・準備中の日本企業の割合</strong><br>
+              <small style="color:var(--gray);">2023年度26.9%→2024年度41.2%（+14.3pt）</small>
+              <span class="data-row-src">JUAS 企業IT動向調査2025（981社回答）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INSIGHT BOX -->
+    <div class="data-insight reveal" style="margin-top:48px;">
+      <div class="data-insight-icon">💡</div>
+      <div>
+        <div class="data-insight-title">このデータが意味すること</div>
+        <div class="data-insight-body">
+          「AIに聞いて店を決める」行動は、すでに実証段階を超えています。日本でも生成AI利用率は1年で2倍に成長し、ユーザーの半数以上が「情報収集・検索」目的で活用。
+          <strong>今、AIに推薦されない店は、そもそも比較対象に入らない</strong>時代が始まっています。
+          MEO × AIOの統合対策が急務である理由は、こうした数字が裏付けています。
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INBOUND SECTION -->
+<section id="inbound" class="section">
+  <div class="container">
+    <div class="tag reveal">インバウンド × MEO</div>
+    <h2 class="section-title reveal">訪日外国人<br>4,268万人時代の<br>集客戦略</h2>
+    <p class="section-sub reveal">日本への訪日客は2025年に過去最高を更新。この巨大市場を取り込めるかどうかは、<strong style="color:var(--teal2);">Googleマップで外国人に発見されるか否か</strong>にかかっています。</p>
+
+    <!-- TOP 3 KPI -->
+    <div class="ib-kpi-row reveal">
+      <div class="ib-kpi-card">
+        <div class="ib-kpi-num teal">4,268<span class="ib-kpi-unit">万人</span></div>
+        <div class="ib-kpi-label">2025年 訪日外客数</div>
+        <div class="ib-kpi-sub">過去最高・前年比+15.8%</div>
+        <div class="ib-kpi-src">出典: 観光庁・JNTO（2026年1月発表）</div>
+      </div>
+      <div class="ib-kpi-card gold-card">
+        <div class="ib-kpi-num gold">9.5<span class="ib-kpi-unit">兆円</span></div>
+        <div class="ib-kpi-label">2025年 インバウンド消費額</div>
+        <div class="ib-kpi-sub">過去最高・前年比+16.4%</div>
+        <div class="ib-kpi-src">出典: 観光庁 インバウンド消費動向調査（2026年1月）</div>
+      </div>
+      <div class="ib-kpi-card">
+        <div class="ib-kpi-num teal">22.9<span class="ib-kpi-unit">万円</span></div>
+        <div class="ib-kpi-label">1人あたり平均旅行支出</div>
+        <div class="ib-kpi-sub">ドイツ人は39.4万円（最高水準）</div>
+        <div class="ib-kpi-src">出典: 観光庁 インバウンド消費動向調査（2025年）</div>
+      </div>
+    </div>
+
+    <!-- COUNTRY RANKING + SPEND -->
+    <div class="ib-two-col reveal">
+
+      <!-- 国別ランキング -->
+      <div class="ib-block">
+        <div class="ib-block-title">
+          <span>🏆</span> 2025年 国別訪日客数ランキング
+          <span class="ib-block-src">出典: JNTO（2026年1月発表）</span>
+        </div>
+        <div class="ib-rank-list">
+          <div class="ib-rank-item">
+            <div class="ib-rank-badge rank1">1位</div>
+            <div class="ib-rank-flag">🇰🇷</div>
+            <div class="ib-rank-country">韓国</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:100%;background:var(--teal);"></div>
+            </div>
+            <div class="ib-rank-num">945万人</div>
+          </div>
+          <div class="ib-rank-item">
+            <div class="ib-rank-badge rank2">2位</div>
+            <div class="ib-rank-flag">🇨🇳</div>
+            <div class="ib-rank-country">中国</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:96%;background:var(--teal);"></div>
+            </div>
+            <div class="ib-rank-num">909万人</div>
+          </div>
+          <div class="ib-rank-item">
+            <div class="ib-rank-badge rank3">3位</div>
+            <div class="ib-rank-flag">🇹🇼</div>
+            <div class="ib-rank-country">台湾</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:71%;background:var(--teal);"></div>
+            </div>
+            <div class="ib-rank-num">676万人</div>
+          </div>
+          <div class="ib-rank-item">
+            <div class="ib-rank-badge rank4">4位</div>
+            <div class="ib-rank-flag">🇺🇸</div>
+            <div class="ib-rank-country">アメリカ</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:35%;background:var(--teal2);"></div>
+            </div>
+            <div class="ib-rank-num">330万人</div>
+          </div>
+          <div class="ib-rank-item">
+            <div class="ib-rank-badge rank5">5位</div>
+            <div class="ib-rank-flag">🇭🇰</div>
+            <div class="ib-rank-country">香港</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:27%;background:var(--teal2);"></div>
+            </div>
+            <div class="ib-rank-num">251万人</div>
+          </div>
+          <div class="ib-rank-item ib-rank-new">
+            <div class="ib-rank-badge rank6">NEW</div>
+            <div class="ib-rank-flag">🇦🇺</div>
+            <div class="ib-rank-country">豪州</div>
+            <div class="ib-rank-bar-wrap">
+              <div class="ib-rank-bar" style="width:11%;background:var(--gold);"></div>
+            </div>
+            <div class="ib-rank-num" style="color:var(--gold);">105万人<small style="font-size: 16px;font-weight:400;"> 初の100万超</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1人あたり支出 & 特性 -->
+      <div class="ib-block">
+        <div class="ib-block-title">
+          <span>💰</span> 国別1人あたり消費・滞在特性
+          <span class="ib-block-src">出典: 観光庁 インバウンド消費動向調査（2025年）</span>
+        </div>
+        <div class="ib-spend-list">
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇩🇪</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">ドイツ</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:100%;"></div></div>
+            </div>
+            <div class="ib-spend-val">39.4万円</div>
+          </div>
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇬🇧</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">英国</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:99%;"></div></div>
+            </div>
+            <div class="ib-spend-val">39.0万円</div>
+          </div>
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇦🇺</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">オーストラリア</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:99%;"></div></div>
+            </div>
+            <div class="ib-spend-val">39.0万円</div>
+          </div>
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇺🇸</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">アメリカ</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:85%;"></div></div>
+            </div>
+            <div class="ib-spend-val">〜33万円</div>
+          </div>
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇨🇳</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">中国</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:63%;background:var(--gold);"></div></div>
+            </div>
+            <div class="ib-spend-val">24.6万円</div>
+          </div>
+          <div class="ib-spend-item">
+            <div class="ib-spend-flag">🇰🇷</div>
+            <div class="ib-spend-info">
+              <div class="ib-spend-name">韓国</div>
+              <div class="ib-spend-bar-wrap"><div class="ib-spend-bar" style="width:27%;background:var(--grayL);"></div></div>
+            </div>
+            <div class="ib-spend-val">10.5万円</div>
+          </div>
+        </div>
+        <div class="ib-spend-note">
+          ※欧米豪は平均滞在15泊以上・高単価。アジア圏は頻度高・短期滞在型。<br>
+          <strong style="color:var(--gold);">消費額全体では中国が首位（2兆円・全体の21.2%）</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREND & FORECAST -->
+    <div class="ib-forecast reveal" style="margin-top:40px;">
+      <div class="ib-forecast-title">📈 市場の見通しと政府目標</div>
+      <div class="ib-forecast-grid">
+        <div class="ib-forecast-item">
+          <div class="ib-forecast-year">2025年実績</div>
+          <div class="ib-forecast-val teal">4,268万人<br><span class="ib-forecast-sub">消費額 9.5兆円</span></div>
+        </div>
+        <div class="ib-forecast-arrow">→</div>
+        <div class="ib-forecast-item">
+          <div class="ib-forecast-year">2030年 政府目標</div>
+          <div class="ib-forecast-val gold">6,000万人<br><span class="ib-forecast-sub">消費額 15兆円</span></div>
+        </div>
+        <div class="ib-forecast-arrow">→</div>
+        <div class="ib-forecast-item ib-forecast-highlight">
+          <div class="ib-forecast-year">消費トレンド</div>
+          <div class="ib-forecast-val" style="color:#fff;font-size: 16px;line-height:1.7;">
+            買い物→<strong style="color:var(--goldL);">飲食・宿泊・体験</strong>へシフト<br>
+            サービス消費が全体の<strong style="color:var(--goldL);">70%超</strong>
+          </div>
+        </div>
+      </div>
+      <div style="font-size: 17px;color:var(--grayL);margin-top:12px;text-align:right;">出典: 観光庁・JNTO / アウンコンサルティング分析（2026年2月）</div>
+    </div>
+
+    <!-- MEO NECESSITY for INBOUND -->
+    <div class="ib-meo-box reveal" style="margin-top:40px;">
+      <div class="ib-meo-header">
+        <div class="ib-meo-icon">📍</div>
+        <div class="ib-meo-headline">なぜインバウンド集客にMEOが不可欠なのか</div>
+      </div>
+      <div class="ib-meo-grid">
+        <div class="ib-meo-reason">
+          <div class="ib-meo-reason-num">01</div>
+          <div class="ib-meo-reason-title">外国人旅行者は「今いる場所」からGoogleマップで探す</div>
+          <div class="ib-meo-reason-body">訪日外国人は現地滞在中、飲食・買い物・観光スポットをリアルタイムにGoogleマップで検索します。Googleマップは世界220か国以上・<strong>月間20億人以上</strong>が利用する標準ツールです。</div>
+          <div class="ib-meo-reason-src">出典: GMO TECH MEO調査（2024）</div>
+        </div>
+        <div class="ib-meo-reason">
+          <div class="ib-meo-reason-num">02</div>
+          <div class="ib-meo-reason-title">ローカル検索の半数が24時間以内に来店へ転換</div>
+          <div class="ib-meo-reason-body">Googleの調査では、スマートフォンユーザーの<strong>88%がローカル検索を実施</strong>し、そのうち<strong>約50%が24時間以内に実店舗へ来店</strong>。インバウンド客も同様の行動を取ります。</div>
+          <div class="ib-meo-reason-src">出典: Google調査 / LIFE PEPPER（2025）</div>
+        </div>
+        <div class="ib-meo-reason">
+          <div class="ib-meo-reason-title" style="padding-top:0;"><div class="ib-meo-reason-num">03</div>Googleマップは74言語に自動対応</div>
+          <div class="ib-meo-reason-body">Googleマップは<strong>74言語以上</strong>でビジネス情報を表示。外国語のクチコミも自動翻訳されるため、MEO対策で多言語最適化した店舗は「英語・中国語・韓国語でも発見される」お店になれます。</div>
+          <div class="ib-meo-reason-src">出典: GMO TECH / フリースクエア MEOブログ（2024）</div>
+        </div>
+        <div class="ib-meo-reason">
+          <div class="ib-meo-reason-num">04</div>
+          <div class="ib-meo-reason-title">多言語対応の競合は少ない ＝ 今が先行優位のチャンス</div>
+          <div class="ib-meo-reason-body">日本の多くの店舗はGoogleビジネスプロフィールの多言語設定が未整備。<strong>英語・中国語・韓国語でプロフィールを整えるだけで、4,000万人超の市場で競合に差をつけられます。</strong></div>
+          <div class="ib-meo-reason-src">出典: MEOチェキ / インバウンドMEO対策ラボ（2024）</div>
+        </div>
+      </div>
+
+      <!-- CTA inside section -->
+      <div class="ib-meo-cta">
+        <div class="ib-meo-cta-text">インバウンド×MEOの具体的な対策は、まず無料相談から</div>
+        <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="btn-primary" style="font-size:15px;padding:16px 36px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          無料相談を予約する
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY AIO -->
+<section id="aio" class="section">
+  <div class="container">
+    <div class="tag reveal">なぜ今 AIO が重要なのか</div>
+    <h2 class="section-title reveal">AIに推薦される店と、<br>されない店の差</h2>
+    <p class="section-sub reveal">AI Optimization（AI最適化）。検索順位だけでなく、AIにどう説明されるかが集客を左右する時代です。</p>
+    <div class="aio-why-grid">
+      <div class="aio-card reveal reveal-delay-1">
+        <div class="aio-card-header">
+          <div class="aio-card-num">01</div>
+          <div class="aio-card-title">検索行動の変化</div>
+        </div>
+        <div class="aio-card-body">ユーザーは「調べる」から「AIに聞く」へシフト。ChatGPT、GeminiなどのAIが店舗を直接推薦する時代に。知らず知らずのうちに、候補から外れているかもしれません。</div>
+      </div>
+      <div class="aio-card reveal reveal-delay-2">
+        <div class="aio-card-header">
+          <div class="aio-card-num">02</div>
+          <div class="aio-card-title">AIの選択基準</div>
+        </div>
+        <div class="aio-card-body">順位ではなく「理解しやすさ」で店を選ぶ。情報が構造化されていないと、AIは正しく紹介できません。どんなに良いサービスでも、AIに伝わらなければ存在しないのと同じです。</div>
+      </div>
+      <div class="aio-card reveal reveal-delay-3">
+        <div class="aio-card-header">
+          <div class="aio-card-num">03</div>
+          <div class="aio-card-title">放置するリスク</div>
+        </div>
+        <div class="aio-card-body">AIに理解されていない店は、存在していないのと同じ扱い。放置すると、AI対応した競合店が推薦され続けます。今すぐ対策を始めることが、競争優位につながります。</div>
+      </div>
+    </div>
+    <div class="aio-note reveal">※ 順位だけでなく、AIにどう説明されるかが重要になっています。MEO施策に加え、AIO対策が必須の時代です。</div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">比較</div>
+    <h2 class="section-title reveal">MEO と AIO の<br>決定的な違い</h2>
+    <p class="section-sub reveal">従来のMEOに加え、AIO対策を組み合わせることで集客効果を最大化できます。</p>
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th class="meo-col">従来の MEO</th>
+            <th class="aio-col">AIO（AI最適化）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>重視する指標</td><td>検索順位</td><td>AIの回答・推薦</td></tr>
+          <tr><td>最適化の対象</td><td>キーワード</td><td>文脈・専門性</td></tr>
+          <tr><td>必要な施策</td><td>投稿量・頻度</td><td>情報構造の設計</td></tr>
+          <tr><td>到達目標</td><td>検索結果に表示</td><td>AIに推薦される</td></tr>
+          <tr><td>効果の持続性</td><td>継続的な更新が必要</td><td>一度構造化すれば長期効果</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note reveal">※ 今までのMEO施策が間違いではなく、新たにAIO対策を加えることで効果を最大化できます。</p>
+  </div>
+</section>
+
+<!-- GBP EVAL -->
+<section class="section">
+  <div class="container">
+    <div class="tag reveal">GBP 評価要素</div>
+    <h2 class="section-title reveal">AIに評価される<br>GBP運用の3要素</h2>
+    <p class="section-sub reveal">Googleの8つの評価要素を「距離・関連性・知名度」に整理。対策可能な項目を戦略的に強化します。</p>
+    <div class="gbp-grid">
+      <div class="gbp-pillar kyori reveal reveal-delay-1">
+        <div class="gbp-pillar-header">
+          <div class="gbp-pillar-title">距離</div>
+          <div class="gbp-pillar-badge">対策不可</div>
+        </div>
+        <div class="gbp-pillar-items">
+          <div class="gbp-item">検索ユーザーの位置情報に基づく要素</div>
+          <div class="gbp-item">対策不可だが、仕組みの理解が重要</div>
+          <div class="gbp-item">位置情報（検索地点）が基準</div>
+        </div>
+      </div>
+      <div class="gbp-pillar kanren reveal reveal-delay-2">
+        <div class="gbp-pillar-header">
+          <div class="gbp-pillar-title">関連性</div>
+          <div class="gbp-pillar-badge">対策可能</div>
+        </div>
+        <div class="gbp-pillar-items">
+          <div class="gbp-item">ユーザーが検索したKWと店舗の関連性</div>
+          <div class="gbp-item">GBP基本情報の充実・更新頻度</div>
+          <div class="gbp-item">店舗説明・ジャンル設定への関連KW含有</div>
+          <div class="gbp-item">オンページ（HP情報との整合性）</div>
+          <div class="gbp-item">サイテーション（他サイトでの言及）</div>
+        </div>
+      </div>
+      <div class="gbp-pillar chimeido reveal reveal-delay-3">
+        <div class="gbp-pillar-header">
+          <div class="gbp-pillar-title">知名度</div>
+          <div class="gbp-pillar-badge">対策可能</div>
+        </div>
+        <div class="gbp-pillar-items">
+          <div class="gbp-item">口コミ数・高評価率</div>
+          <div class="gbp-item">他サイトでの紹介数</div>
+          <div class="gbp-item">SNSでの言及・ソーシャル更新</div>
+          <div class="gbp-item">GBPエンゲージメント（CTR等）</div>
+          <div class="gbp-item">Web上の総合的な知名度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIO CHECK -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">AIO 診断チェック</div>
+    <h2 class="section-title reveal">AIはこの6項目を見て<br>店を判断しています</h2>
+    <p class="section-sub reveal">あなたの店舗は、AIに正しく理解されていますか？まず現状を診断しましょう。</p>
+    <div class="check-grid">
+      <div class="check-card reveal reveal-delay-1">
+        <div class="check-num">1</div>
+        <div class="check-content">
+          <div class="check-title">店の説明が明確か</div>
+          <div class="check-body">AIが一文で店の特徴を要約できる状態か</div>
+        </div>
+      </div>
+      <div class="check-card reveal reveal-delay-2">
+        <div class="check-num">2</div>
+        <div class="check-content">
+          <div class="check-title">GBPが一次情報として機能しているか</div>
+          <div class="check-body">情報の網羅性・構造化・更新頻度</div>
+        </div>
+      </div>
+      <div class="check-card reveal reveal-delay-3">
+        <div class="check-num">3</div>
+        <div class="check-content">
+          <div class="check-title">口コミが具体的か</div>
+          <div class="check-body">「良かった」ではなく、サービス内容が語られているか</div>
+        </div>
+      </div>
+      <div class="check-card reveal reveal-delay-1">
+        <div class="check-num">4</div>
+        <div class="check-content">
+          <div class="check-title">専門性が尖っているか</div>
+          <div class="check-body">何の専門家かAIが判断できるか</div>
+        </div>
+      </div>
+      <div class="check-card reveal reveal-delay-2">
+        <div class="check-num">5</div>
+        <div class="check-content">
+          <div class="check-title">情報に一貫性があるか</div>
+          <div class="check-body">GBP・HP・SNSで矛盾がないか</div>
+        </div>
+      </div>
+      <div class="check-card reveal reveal-delay-3">
+        <div class="check-num">6</div>
+        <div class="check-content">
+          <div class="check-title">AIに正しく紹介されているか</div>
+          <div class="check-body">実際にAIに聞いた結果の検証</div>
+        </div>
+      </div>
+    </div>
+    <div class="check-cta reveal">
+      次のセクションで、診断結果に基づく改善施策をご提案します →
+    </div>
+  </div>
+</section>
+
+<!-- VS: 一般MEO vs 弊社 -->
+<section class="section">
+  <div class="container">
+    <div class="tag reveal">サービスの違い</div>
+    <h2 class="section-title reveal">一般的なMEO vs<br>弊社 MEO＋</h2>
+    <p class="section-sub reveal">単なる投稿代行・順位対策ではなく、長期的な集客基盤の構築に取り組みます。</p>
+    <div class="versus-grid reveal">
+      <div class="versus-col normal">
+        <span class="versus-col-title">一般的なMEO</span>
+        <div class="versus-item bad"><span class="icon">✕</span><span class="text">半年や1年やって終わり、もしくはその繰り返し</span></div>
+        <div class="versus-item bad"><span class="icon">✕</span><span class="text">Webサイト制作を進められるケースが多い</span></div>
+        <div class="versus-item bad"><span class="icon">✕</span><span class="text">3年・5年・10年先の集客安定化を見据えた計画になっていない</span></div>
+        <div class="versus-item bad"><span class="icon">✕</span><span class="text">投稿代行や順位対策のみで、AI対策は含まれない</span></div>
+      </div>
+      <div class="versus-col ours">
+        <span class="versus-col-title">弊社 MEO＋</span>
+        <div class="versus-item good"><span class="icon" style="color:var(--teal);">✓</span><span class="text">MEOは土台作り。GBPはWebの玄関として常に最新・綺麗に保ちながら数字を分析</span></div>
+        <div class="versus-item good"><span class="icon" style="color:var(--teal);">✓</span><span class="text">SNS・広告・動画・コンテンツなど何を伸ばすべきかを明確に提示・サポート</span></div>
+        <div class="versus-item good"><span class="icon" style="color:var(--teal);">✓</span><span class="text">AIO対策を標準搭載し、AIに推薦される状態を構築</span></div>
+        <div class="versus-badge">🏆 AIO 対応  標準搭載</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE DETAILS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">施策内容</div>
+    <h2 class="section-title reveal">MEO＋ の施策内容</h2>
+    <p class="section-sub reveal">GBPの最適化からAI対応まで、8つの施策で集客基盤を構築します。</p>
+    <div class="service-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">⚙️</div>
+        <div class="service-title">GBP初期構築・最適化</div>
+        <div class="service-body">ビジネス名・カテゴリ・説明文・属性・写真等の全項目を最適化</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🔍</div>
+        <div class="service-title">キーワード分析・対策</div>
+        <div class="service-body">競合分析・クエリ分析に基づく戦略的なKW設定</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">📊</div>
+        <div class="service-title">順位モニタリング</div>
+        <div class="service-body">ツール「Mappy」による継続的な順位・パフォーマンス計測</div>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon">✍️</div>
+        <div class="service-title">AIO対応記事・投稿</div>
+        <div class="service-body">AI対策に最適化した記事作成・ブログサイテーション</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">⭐</div>
+        <div class="service-title">口コミ管理・促進</div>
+        <div class="service-body">AI対応の口コミ返信 & SMS一括送信による口コミ獲得</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🌏</div>
+        <div class="service-title">インバウンド対応</div>
+        <div class="service-body">英語表記の設定・構築、外国人顧客へのアプローチ</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">🔒</div>
+        <div class="service-title">改ざん防止対応</div>
+        <div class="service-body">GBPへの外部からの不正変更を防止</div>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon">📋</div>
+        <div class="service-title">月次レポート＋コンサル</div>
+        <div class="service-body">毎月の分析レポートと定期的な戦略ミーティング</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AIO STEPS -->
+<section class="section">
+  <div class="container">
+    <div class="tag reveal">AIO 改善施策</div>
+    <h2 class="section-title reveal">シンプルに3つの施策で<br>AI対策に対応します</h2>
+    <p class="section-sub reveal">投稿代行・順位対策ではなく、AI対策に特化した3つのアプローチです。</p>
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-header">
+          <div class="step-num">01</div>
+          <div class="step-title">AIが理解できるGBP再設計</div>
+        </div>
+        <div class="step-body">
+          <div class="step-item"><span>説明文・サービス文の構造化</span></div>
+          <div class="step-item"><span>専門性の明文化</span></div>
+          <div class="step-item"><span>AIが一文で店の特徴を要約できる状態に整備</span></div>
+        </div>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-header">
+          <div class="step-num">02</div>
+          <div class="step-title">AIに拾われる口コミ設計</div>
+        </div>
+        <div class="step-body">
+          <div class="step-item"><span>口コミ依頼文の改善</span></div>
+          <div class="step-item"><span>内容の方向性設計</span></div>
+          <div class="step-item"><span>「何が良かった」を具体的に語ってもらう仕組み作り</span></div>
+        </div>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-header">
+          <div class="step-num">03</div>
+          <div class="step-title">情報の一貫性調整</div>
+        </div>
+        <div class="step-body">
+          <div class="step-item"><span>GBP・HP・SNSの文脈統一</span></div>
+          <div class="step-item"><span>全チャネルで矛盾なく同じメッセージを発信</span></div>
+          <div class="step-item"><span>→ AIの信頼度を向上</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPY TOOL -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">専用ツール</div>
+    <h2 class="section-title reveal">GBP運用ツール<br>「Mappy」をご提供</h2>
+    <p class="section-sub reveal">データに基づく継続的な改善を可能にする、独自開発のGBP管理ツールです。</p>
+    <div class="mappy-grid">
+      <div class="mappy-feature reveal reveal-delay-1">
+        <div class="mappy-icon-wrap">🗺️</div>
+        <div>
+          <div class="mappy-f-title">直接検索数・間接検索数の測定</div>
+          <div class="mappy-f-body">ユーザーがどのようにお店を見つけているかをデータで可視化</div>
+        </div>
+      </div>
+      <div class="mappy-feature reveal reveal-delay-2">
+        <div class="mappy-icon-wrap">📈</div>
+        <div>
+          <div class="mappy-f-title">キーワード順位の推移</div>
+          <div class="mappy-f-body">対策キーワードの順位変動を時系列で追跡</div>
+        </div>
+      </div>
+      <div class="mappy-feature reveal reveal-delay-3">
+        <div class="mappy-icon-wrap">⭐</div>
+        <div>
+          <div class="mappy-f-title">口コミ管理・促進機能</div>
+          <div class="mappy-f-body">SMS一括送信（最大50通）による口コミ獲得の効率化</div>
+        </div>
+      </div>
+      <div class="mappy-feature reveal reveal-delay-4">
+        <div class="mappy-icon-wrap">📊</div>
+        <div>
+          <div class="mappy-f-title">ダッシュボード機能</div>
+          <div class="mappy-f-body">重要指標をひと目で確認。月次レポートの自動生成</div>
+        </div>
+      </div>
+    </div>
+    <p class="mappy-note reveal">※ 良い口コミのみをGoogle公開し、低評価は内部フィードバックとして活用する仕組みを搭載</p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" class="section">
+  <div class="container">
+    <div class="tag reveal">プランのご案内</div>
+    <h2 class="section-title reveal">ご状況に合わせた<br>3つのプラン</h2>
+    <p class="section-sub reveal">まずは小さく始めて、成果を確認してから本格展開することも可能です。</p>
+    <div class="plans-grid">
+
+      <!-- 本格MEO -->
+      <div class="plan-card featured reveal reveal-delay-1">
+        <div class="plan-badge">おすすめ</div>
+        <div class="plan-header">
+          <div class="plan-name">本格MEO</div>
+          <div class="plan-price">
+            <span class="plan-price-sym">¥</span>
+            <span class="plan-price-num">35,000</span>
+            <span class="plan-price-unit">円/月</span>
+          </div>
+          <div class="plan-period">税抜 ｜ 契約期間：12ヶ月</div>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-check">✓</span><span>GBP最適化<br><small style="color:var(--gray);font-size: 17px;">足りない情報や未構築な部分を対応していきます</small></span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>改ざん防止対応<br><small style="color:var(--gray);font-size: 17px;">GBPの外部からの変更を防止します</small></span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>口コミ対応（AI対応）</span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>AIO対応記事作成 4投稿/月<br><small style="color:var(--gray);font-size: 17px;">週1回、弊社のナレッジとAI分析によりAIOに適した記事を作成</small></span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>ブログサイテーション</span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>インバウンド対応（ニーズに合わせて対応）</span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>Instagram連動</span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>競合分析 定期<br><small style="color:var(--gray);font-size: 17px;">MEO・SEOにおける競合となり得る先を分析し対応策を提案</small></span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>月刊分析レポート<br><small style="color:var(--gray);font-size: 17px;">毎月の結果と見解をお送りいたします</small></span></div>
+          <div class="plan-feature"><span class="plan-check">✓</span><span>定期コンサル（目安 3ヶ月に1度）</span></div>
+        </div>
+      </div>
+
+      <!-- 広告セット -->
+      <div class="plan-card reveal reveal-delay-2">
+        <div class="plan-header">
+          <div class="plan-name" style="color:var(--orange);">広告セット</div>
+          <div class="plan-price">
+            <span class="plan-price-sym">¥</span>
+            <span class="plan-price-num">65,000</span>
+            <span class="plan-price-unit">円/月</span>
+          </div>
+          <div class="plan-period">税抜 ｜ 契約期間：6ヶ月更新</div>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>GBP最適化<br><small style="color:var(--gray);font-size: 17px;">足りない情報や未構築な部分を対応していきます</small></span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>改ざん防止対応<br><small style="color:var(--gray);font-size: 17px;">GBPの外部からの変更を防止します</small></span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>口コミ対応（AI対応）</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>AIO対応記事作成 8投稿/月<br><small style="color:var(--gray);font-size: 17px;">週2回、弊社のナレッジとAI分析によりAIOに適した記事を作成</small></span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>ブログサイテーション</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>インバウンド対応（ニーズに合わせて対応）</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>Instagram連動</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>競合分析<br><small style="color:var(--gray);font-size: 17px;">MEO・SEOにおける競合となり得る先を分析し対応策を提案</small></span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>月刊分析レポート<br><small style="color:var(--gray);font-size: 17px;">毎月の結果と見解をお送りいたします</small></span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>定期コンサル（目安 3ヶ月に1度）</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--orange);">✓</span><span>メタ・Google 広告運用<br><small style="color:var(--gray);font-size: 17px;">運用手数料込み ／ 広告費は別途実費</small></span></div>
+        </div>
+        <div style="margin:0 28px 24px;padding:12px 16px;background:rgba(255,122,61,0.08);border:1px solid rgba(255,122,61,0.25);border-radius:8px;font-size: 17px;color:var(--orange);line-height:1.7;">
+          ⚠️ 広告費は別途実費となります。<br>広告費が月20万円を超える場合、超過分に対して運用手数料10%が別途発生します。
+        </div>
+      </div>
+
+      <!-- SNS運用 -->
+      <div class="plan-card reveal reveal-delay-3">
+        <div class="plan-header">
+          <div class="plan-name" style="color:var(--blue);">SNS運用</div>
+          <div style="margin:16px 0 6px;">
+            <a href="https://h2t-makino.github.io/instagram-service.io/" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--white);font-size: 17px;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+              サービス詳細を見る
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="plan-period" style="margin-top:10px;">契約期間：3ヶ月更新</div>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>Instagram / TikTok 運用代行</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>コンテンツ企画・制作</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>投稿スケジュール管理</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>エンゲージメント分析</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>Instagram連動・競合分析</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>月刊レポート・定期コンサル</span></div>
+          <div class="plan-feature"><span class="plan-check" style="color:var(--blue);">✓</span><span>メタ / Google 広告運用</span></div>
+        </div>
+        <div style="margin:0 28px 24px;padding:12px 16px;background:rgba(61,139,255,0.06);border:1px solid rgba(61,139,255,0.2);border-radius:8px;font-size: 17px;color:var(--blue);line-height:1.7;">
+          詳細な料金・プラン内容はサービスページをご確認ください。
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OPTION: 超AIO特化 -->
+    <div style="margin-top:40px;" class="reveal">
+      <div style="
+        background: linear-gradient(135deg, #FFFFFF, #F4F9F8);
+        border: 2px solid var(--teal);
+        border-radius: 16px;
+        padding: 36px 40px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+        box-shadow: 0 4px 24px rgba(0,168,150,0.12);
+      ">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,168,150,0.10);border:1px solid rgba(0,168,150,0.25);border-radius:100px;padding:5px 16px;font-size: 17px;font-weight:700;color:var(--teal2);letter-spacing:0.08em;margin-bottom:14px;">
+            ＋ オプション
+          </div>
+          <div style="font-size:22px;font-weight:900;color:var(--dark);margin-bottom:8px;">超AIO特化プラン</div>
+          <div style="font-size: 16px;color:var(--textSub);margin-bottom:16px;line-height:1.75;">
+            外部媒体への登録を100件以上実施し、AIが参照する情報源を徹底的に増やします。<br>AIに推薦される確率を飛躍的に高める、AIO対策の上位オプションです。
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;background:rgba(0,168,150,0.08);border:1px solid rgba(0,168,150,0.2);border-radius:8px;padding:8px 14px;font-size: 17px;color:var(--teal2);font-weight:700;">
+              📍 外部媒体登録 100件以上
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;background:rgba(0,168,150,0.08);border:1px solid rgba(0,168,150,0.2);border-radius:8px;padding:8px 14px;font-size: 17px;color:var(--teal2);font-weight:700;">
+              🤖 AIOサイテーション強化
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;background:rgba(0,168,150,0.08);border:1px solid rgba(0,168,150,0.2);border-radius:8px;padding:8px 14px;font-size: 17px;color:var(--teal2);font-weight:700;">
+              🔗 AI参照元の網羅的整備
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;flex-shrink:0;">
+          <div style="font-size: 16px;color:var(--gray);margin-bottom:4px;">月額（税抜）</div>
+          <div style="font-family:'Space Mono',monospace;font-size:42px;font-weight:700;color:var(--dark);line-height:1;">
+            <span style="font-size:20px;">¥</span>15,000
+          </div>
+          <div style="font-size: 17px;color:var(--gray);margin-top:4px;margin-bottom:16px;">契約期間：12ヶ月</div>
+          <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="btn-primary" style="font-size: 17px;padding:12px 24px;">
+            相談する →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="tag reveal">スケジュール</div>
+    <h2 class="section-title reveal">対策のスケジュール<br>について</h2>
+    <p class="section-sub reveal">初回から3ヶ月で基盤を構築し、データと成果を確認しながら進めます。</p>
+    <div class="schedule-grid reveal">
+      <div class="schedule-phase">
+        <div class="phase-label">申込月</div>
+        <div class="phase-circle">1</div>
+        <div class="phase-content">
+          <div class="phase-title">契約締結</div>
+          <div class="phase-item">対策準備</div>
+        </div>
+      </div>
+      <div class="schedule-phase">
+        <div class="phase-label">1ヶ月目</div>
+        <div class="phase-circle">2</div>
+        <div class="phase-content">
+          <div class="phase-title">内部調査・ヒアリング</div>
+          <div class="phase-item">GBP基本情報の最適化</div>
+          <div class="phase-item">AIO診断実施</div>
+          <div class="phase-item">KW分析・競合分析</div>
+        </div>
+      </div>
+      <div class="schedule-phase">
+        <div class="phase-label">2ヶ月目</div>
+        <div class="phase-circle">3</div>
+        <div class="phase-content">
+          <div class="phase-title">内部対策の本格実施</div>
+          <div class="phase-item">AIO改善施策開始</div>
+          <div class="phase-item">クエリ分析・効果検証</div>
+        </div>
+      </div>
+      <div class="schedule-phase">
+        <div class="phase-label">3ヶ月目</div>
+        <div class="phase-circle">4</div>
+        <div class="phase-content">
+          <div class="phase-title">定期オンラインMTG</div>
+          <div class="phase-item">第二フェーズのご提案</div>
+        </div>
+      </div>
+    </div>
+    <div class="schedule-note reveal">
+      初回から3ヶ月間で基盤を構築し、「情報の統一」と「情報の増加」を図りながら、双方でチェックを行い第二フェーズをご提案します。
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta" class="section">
+  <div class="cta-bg"></div>
+  <div class="cta-grid"></div>
+  <div class="container">
+    <div class="cta-content">
+      <div class="tag reveal" style="display:inline-flex;margin:0 auto 20px;">今すぐ行動を</div>
+      <h2 class="cta-title reveal">
+        AIはすでに<br><span class="moving">「おすすめの店」</span>を<br>選び始めています。
+      </h2>
+      <p class="cta-sub reveal">選ばれる側に回るかどうか、それを決めるのは <strong style="color:var(--teal);">今</strong> です。</p>
+      <div class="cta-actions reveal">
+        <a href="https://timerex.net/s/r.nanbara_5e4f/014f6141" class="btn-primary" style="font-size:17px;padding:20px 44px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          無料相談を予約する
+        </a>
+        <a href="#plans" class="btn-secondary" style="font-size:16px;padding:20px 36px;">プランを確認する</a>
+      </div>
+      <p style="margin-top:24px;font-size: 17px;color:var(--gray);" class="reveal">※ 無理な営業は一切いたしません。お気軽にお問い合わせください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Copyright © 2025 H2technology Inc. All Rights Reserved.</p>
+</footer>
+
+<script>
+// ── Scroll Reveal（既存を強化）
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ── Nav scroll effect
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    nav.style.borderBottomColor = 'rgba(0,168,150,0.25)';
+    nav.style.boxShadow = '0 2px 20px rgba(26,34,54,0.10)';
+  } else {
+    nav.style.borderBottomColor = '#E2E8F0';
+    nav.style.boxShadow = '0 1px 12px rgba(26,34,54,0.06)';
+  }
+}, { passive: true });
+
+// ── カウントアップアニメーション（stats数値）
+function animateCount(el) {
+  const text = el.textContent;
+  const match = text.match(/([\d,]+)/);
+  if (!match) return;
+  const target = parseInt(match[1].replace(',', ''));
+  const suffix = text.replace(match[1], '');
+  let start = null;
+  const duration = 1600;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  function step(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const val = Math.floor(easeOut(progress) * target);
+    el.textContent = val.toLocaleString() + suffix;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = target.toLocaleString() + suffix;
+      el.classList.add('counted');
+      setTimeout(() => el.classList.remove('counted'), 700);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// 数値カウントは hero-stat-num が見えたとき発火
+const statNums = document.querySelectorAll('.hero-stat-num');
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(entry.target);
+      statsObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statsObs.observe(el));
+
+// データセクションのカウントアップ
+const dataHeroNums = document.querySelectorAll('.data-hero-num');
+const dataObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.innerHTML;
+      const match = text.match(/([\d.]+)/);
+      if (!match) return;
+      const target = parseFloat(match[1]);
+      const isDecimal = match[1].includes('.');
+      const suffix = text.replace(match[1], '').replace(/<span.*<\/span>/g, '');
+      const unit = el.querySelector('.data-unit')?.outerHTML || '';
+      let start = null;
+      const duration = 1600;
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      function step(ts) {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        const val = easeOut(progress) * target;
+        el.innerHTML = (isDecimal ? val.toFixed(1) : Math.floor(val)) + unit;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      dataObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+dataHeroNums.forEach(el => dataObs.observe(el));
+
+// ── Parallax（ヒーロー背景のみ、軽量）
+const heroBg = document.querySelector('.hero-bg');
+const heroGrid = document.querySelector('.hero-grid');
+if (heroBg) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `translateY(${y * 0.25}px)`;
+      heroGrid.style.transform = `translateY(${y * 0.12}px)`;
+    }
+  }, { passive: true });
+}
+
+// ── カードホバー 3D tilt（軽め）
+document.querySelectorAll('.problem-card, .meo-stat-card, .aio-card, .plan-card, .service-card, .mappy-feature').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+    card.style.transform = `translateY(-6px) rotateX(${-dy * 3}deg) rotateY(${dx * 3}deg)`;
+    card.style.transition = 'transform 0.1s ease';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform 0.4s ease, box-shadow 0.3s ease, border-color 0.3s';
+  });
+});
+
+// ── プログレスバーアニメーション（MEO クリック率カード）
+const meoCards = document.querySelectorAll('.meo-stat-card');
+const meoObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('meo-active');
+      meoObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+meoCards.forEach(el => meoObs.observe(el));
+
+// ── スムーズスクロール（アンカーリンク）
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── セクションタグ入場アニメーション（tagが見えたとき光る）
+const tags = document.querySelectorAll('.tag');
+const tagObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animation = 'tagShine 0.6s ease forwards';
+      tagObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.8 });
+tags.forEach(el => tagObs.observe(el));
+
+// ── インバウンド バーアニメーション
+const ibRankList = document.querySelector('.ib-rank-list');
+const ibSpendList = document.querySelector('.ib-spend-list');
+function animateBars(container) {
+  if (!container) return;
+  container.querySelectorAll('[style*="width"]').forEach(bar => {
+    const target = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = target; }, 100);
+  });
+}
+const ibObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateBars(entry.target);
+      ibObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+if (ibRankList) ibObs.observe(ibRankList);
+if (ibSpendList) ibObs.observe(ibSpendList);
+
+
+// ── Floating 装飾パーティクル（ヒーローのみ、3〜5個）
+const hero = document.getElementById('hero');
+if (hero) {
+  for (let i = 0; i < 5; i++) {
+    const dot = document.createElement('div');
+    const size = 4 + Math.random() * 8;
+    const isGold = Math.random() > 0.5;
+    dot.style.cssText = `
+      position: absolute;
+      width: ${size}px; height: ${size}px;
+      border-radius: 50%;
+      background: ${isGold ? 'rgba(232,184,75,0.5)' : 'rgba(0,168,150,0.45)'};
+      left: ${10 + Math.random() * 80}%;
+      top: ${10 + Math.random() * 80}%;
+      animation: floatDot ${4 + Math.random() * 4}s ease-in-out ${Math.random() * 2}s infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    `;
+    hero.appendChild(dot);
+  }
+}
+
+// ── ib-kpi-num カウントアップ（インバウンド数字）
+function animateKpiNum(el) {
+  const html = el.innerHTML;
+  const numMatch = html.match(/([\d,]+(?:\.\d+)?)/);
+  if (!numMatch) return;
+  const rawVal = numMatch[1].replace(/,/g, '');
+  const target = parseFloat(rawVal);
+  const isDecimal = rawVal.includes('.');
+  const decimalPlaces = isDecimal ? (rawVal.split('.')[1] || '').length : 0;
+  const unitEl = el.querySelector('.ib-kpi-unit');
+  const unitHtml = unitEl ? unitEl.outerHTML : '';
+  const prefix = html.slice(0, numMatch.index);
+  const duration = 2000;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const val = easeOut(progress) * target;
+    const display = isDecimal ? val.toFixed(decimalPlaces) : Math.floor(val).toLocaleString();
+    el.innerHTML = prefix + display + unitHtml;
+    if (progress < 1) requestAnimationFrame(step);
+    else {
+      el.innerHTML = prefix + (isDecimal ? target.toFixed(decimalPlaces) : target.toLocaleString()) + unitHtml;
+      el.style.textShadow = '';
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+const kpiNums = document.querySelectorAll('.ib-kpi-num');
+const kpiObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateKpiNum(entry.target);
+      kpiObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+kpiNums.forEach(el => kpiObs.observe(el));
+
+// ── section-title 文字ひとつひとつ入場アニメーション
+function splitReveal(el) {
+  const text = el.innerHTML;
+  // HTMLタグが含まれる場合はスキップ（ブラウザが崩れる可能性）
+  if (text.includes('<')) return;
+  const chars = text.split('');
+  el.innerHTML = chars.map((c, i) =>
+    c === '\n' ? '<br>' :
+    `<span class="char-reveal" style="animation-delay:${i * 35}ms">${c === ' ' ? '&nbsp;' : c}</span>`
+  ).join('');
+}
+
+const sectionTitles = document.querySelectorAll('h2.section-title');
+const titleObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      splitReveal(entry.target);
+      titleObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+sectionTitles.forEach(el => titleObs.observe(el));
+
+// ── 数字グロー発光アニメーション（ヒーロー統計）
+document.querySelectorAll('.hero-stat-num').forEach(el => {
+  el.classList.add('glow-num');
+});
+
+// ── スクロール進行バー
+const progressBar = document.getElementById('scroll-progress-bar');
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  if (progressBar) progressBar.style.width = pct + '%';
+}, { passive: true });
+
+// ── カードの stagger reveal（グリッドアイテム）
+const gridCards = document.querySelectorAll('.problem-card, .service-card, .aio-card, .plan-card');
+gridCards.forEach((card, i) => {
+  card.style.transitionDelay = `${(i % 3) * 0.1}s`;
+});
+
+// ── ヒーロー キャンバス パーティクル
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const particles = [];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * 1000,
+      y: Math.random() * 1000,
+      r: Math.random() * 1.8 + 0.3,
+      dx: (Math.random() - 0.5) * 0.4,
+      dy: (Math.random() - 0.5) * 0.4,
+      alpha: Math.random() * 0.5 + 0.1,
+      color: Math.random() > 0.5 ? '0,168,150' : '196,154,42'
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+      ctx.fill();
+    });
+    // 近い粒子同士を線で繋ぐ
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0,168,150,${0.08 * (1 - dist/100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── AI タイピング効果（ヒーロー サブタイトル）
+(function() {
+  const subtitle = document.querySelector('.hero-subtitle');
+  if (!subtitle) return;
+  const originalHTML = subtitle.innerHTML;
+  subtitle.style.opacity = '1';
+  // テキストを抽出
+  const textLines = subtitle.innerText.split('\n').filter(l => l.trim());
+  subtitle.innerHTML = '';
+  subtitle.style.opacity = '1';
+  subtitle.style.animation = 'none';
+
+  let lineIdx = 0;
+  let charIdx = 0;
+
+  function typeNext() {
+    if (lineIdx >= textLines.length) return;
+    const line = textLines[lineIdx];
+    if (charIdx === 0 && lineIdx > 0) {
+      subtitle.innerHTML += '<br>';
+    }
+    if (charIdx < line.length) {
+      subtitle.innerHTML += line[charIdx];
+      charIdx++;
+      setTimeout(typeNext, 28);
+    } else {
+      lineIdx++;
+      charIdx = 0;
+      if (lineIdx < textLines.length) setTimeout(typeNext, 120);
+    }
+  }
+
+  // ヒーロー表示後に発火
+  setTimeout(typeNext, 900);
+})();
+</script>
+
+<style>
+/* ── カウントアップ フラッシュ */
+@keyframes tagShine {
+  from { box-shadow: 0 0 0 0 rgba(0,168,150,0.0); }
+  50%  { box-shadow: 0 0 0 6px rgba(0,168,150,0.12); }
+  to   { box-shadow: 0 0 0 0 rgba(0,168,150,0.0); }
+}
+
+/* ── フローティングドット */
+@keyframes floatDot {
+  from { transform: translateY(0px) scale(1); }
+  to   { transform: translateY(-24px) scale(1.3); opacity: 0.6; }
+}
+
+/* ── MEOカード 入場バー */
+.meo-stat-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transition: width 1.2s ease 0.3s;
+}
+.meo-stat-card.meo-active::before { width: 100%; }
+
+/* ── プラン カード 入場時のグロー */
+.plan-card.featured {
+  animation: featuredGlow 3s ease-in-out infinite;
+}
+@keyframes featuredGlow {
+  0%,100% { box-shadow: 0 4px 24px rgba(0,168,150,0.15); }
+  50%      { box-shadow: 0 8px 40px rgba(0,168,150,0.28); }
+}
+
+/* ── ヒーロータイトル 入場 */
+.hero-title {
+  animation: heroIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  animation: heroIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.0s both;
+}
+.hero-subtitle {
+  animation: heroIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+}
+.hero-actions {
+  animation: heroIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+}
+.hero-stats {
+  animation: heroIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.65s both;
+}
+
+/* ── スクロールインジケーター（ヒーロー下部） */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 1; opacity: 0;
+  animation: fadeInHint 1s ease 1.2s forwards;
+  cursor: pointer;
+}
+@keyframes fadeInHint {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.scroll-hint-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px; letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.4); text-transform: uppercase;
+}
+.scroll-hint-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollLine 1.8s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── CTA テキスト グラデーションアニメーション */
+.cta-title strong, .cta-title span.moving {
+  background: linear-gradient(90deg, #FFFFFF, var(--goldL), #FFFFFF);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 3s linear infinite;
+}
+@keyframes textShimmer {
+  from { background-position: 0% center; }
+  to   { background-position: 200% center; }
+}
+
+/* ── CTAボタン pulse ring */
+.btn-primary {
+  position: relative;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: -3px;
+  border-radius: 11px;
+  border: 2px solid rgba(232,184,75,0.4);
+  opacity: 0;
+  animation: btnPulse 2.5s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%,100% { opacity: 0; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.04); }
+}
+
+/* ── 文字ひとつひとつ入場 */
+.char-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: charIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes charIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── 数字グロー発光 */
+.glow-num {
+  text-shadow: 0 0 20px rgba(232,184,75,0.0);
+  animation: numGlow 3s ease-in-out infinite;
+}
+@keyframes numGlow {
+  0%,100% { text-shadow: 0 0 10px rgba(232,184,75,0.0); }
+  50%      { text-shadow: 0 0 28px rgba(232,184,75,0.5), 0 0 60px rgba(232,184,75,0.2); }
+}
+
+/* ── ib-kpi-num カウント中のハイライト */
+.ib-kpi-num.counting {
+  position: relative;
+}
+.ib-kpi-num.counting::after {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+  border-radius: 8px;
+  background: rgba(0,168,150,0.07);
+  animation: kpiFlash 0.3s ease;
+}
+@keyframes kpiFlash {
+  0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; }
+}
+
+/* ── スクロールプログレスバー */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, #00A896, #E8B84B, #00A896);
+  background-size: 200% auto;
+  z-index: 9999;
+  transition: width 0.1s linear;
+  animation: shimmerBar 2s linear infinite;
+}
+@keyframes shimmerBar {
+  from { background-position: 0% center; }
+  to   { background-position: 200% center; }
+}
+
+/* ── hero-stat-num カウント後フラッシュ */
+@keyframes countFlash {
+  0%   { color: #FFFFFF; }
+  30%  { color: var(--goldL); text-shadow: 0 0 20px rgba(232,184,75,0.8); }
+  100% { color: #FFFFFF; }
+}
+.hero-stat-num.counted {
+  animation: countFlash 0.6s ease forwards;
+}
+
+/* ── section-title グラデーション強調 */
+h2.section-title .char-reveal:nth-child(3n) {
+  color: var(--teal);
+}
+
+/* ── カード hover グロー */
+.ib-kpi-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.ib-kpi-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0,168,150,0.18);
+}
+.ib-kpi-card.gold-card:hover {
+  box-shadow: 0 16px 48px rgba(196,154,42,0.22);
+}
+
+/* ── section入場 スライド強化 */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── タイピングカーソル */
+.hero-subtitle::after {
+  content: '|';
+  color: var(--teal);
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+</style>
+</body>
+</html>
